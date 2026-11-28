@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import JSZip from 'jszip';
 import {
   Upload, Image as ImageIcon, Sparkles, Download, Camera, Package, Video, Hand, Smartphone, ChevronLeft,
   ChevronRight, Layout, Layers, CheckCircle2, Monitor, Loader2, Aperture, X, ChevronDown, ChevronUp, Eye, Copy,
@@ -2883,25 +2884,10 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
       playClick();
       setIsDownloadingZip(true);
       try {
-          // Muat JSZip dari CDN secara dinamis agar tidak gagal build tanpa paket lokal jszip
-          const loadJSZip = () => new Promise<any>((resolve, reject) => {
-              if ((window as any).JSZip) return resolve((window as any).JSZip);
-              const existing = document.querySelector('script[data-jszip]');
-              if (existing) {
-                  existing.addEventListener('load', () => resolve((window as any).JSZip));
-                  existing.addEventListener('error', () => reject(new Error('Gagal memuat JSZip dari CDN.')));
-                  return;
-              }
-              const s = document.createElement('script');
-              s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-              s.async = true;
-              s.setAttribute('data-jszip', '1');
-              s.onload = () => (window as any).JSZip ? resolve((window as any).JSZip) : reject(new Error('JSZip tidak tersedia.'));
-              s.onerror = () => reject(new Error('Gagal memuat JSZip dari CDN.'));
-              document.head.appendChild(s);
-          });
-          const JSZipLib = await loadJSZip();
-          const zip = new JSZipLib();
+          // FIX: JSZip di-import dari npm di atas (import JSZip from 'jszip'),
+          // bukan lagi dimuat dari CDN — CDN yang diblokir/CSP dulu bikin
+          // `new JSZip()` crash dan Download ZIP gagal total.
+          const zip = new JSZip();
           // ZIP GPT: folder Seedance & Gemini_Omni (subfolder Part_n jika lebih dari 1 lembar)
           const pad2 = (n) => String(n).padStart(2, '0');
           const rawB64 = (dataUrl) => (dataUrl || '').split(',')[1];
