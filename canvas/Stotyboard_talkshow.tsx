@@ -13,7 +13,7 @@ import {
 // Perubahan logic hanya di titik yang ditandai "// FIX" (bug flow, tidak mengubah teks prompt)
 // =====================================================================================
 
-const APP_NAME = "AI UGC Studio · Storyboard Talk Show";
+const APP_NAME = "AI UGC Studio · Storyboard Talk Show by Jaleee";
 // MUSIK: default toggle musik latar (BGM) untuk app ini
 const MUSIC_DEFAULT = false;
 // CARA REKAM: tampilkan pilihan Cara Rekam di app ini (Talk Show: disembunyikan, kamera sudah diatur gaya panggung)
