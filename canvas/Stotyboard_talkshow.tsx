@@ -13,14 +13,14 @@ import {
 // Perubahan logic hanya di titik yang ditandai "// FIX" (bug flow, tidak mengubah teks prompt)
 // =====================================================================================
 
-const APP_NAME = "AI UGC Studio · Storyboard Talk Show by Jaleee";
+const APP_NAME = "Storyboard Talkshow by Jaleee";
 // MUSIK: default toggle musik latar (BGM) untuk app ini
 const MUSIC_DEFAULT = false;
 // CARA REKAM: tampilkan pilihan Cara Rekam di app ini (Talk Show: disembunyikan, kamera sudah diatur gaya panggung)
 const SHOW_CARA_REKAM = false;
 // LIGHTING: Recommended untuk app ini
 const REC_LIGHTING = ['Warm Studio Setup', 'Bright Broadcast', 'Dramatic Spotlight'];
-const APP_SHORT = "Storyboard Talk Show";
+const APP_SHORT = "Storyboard Talkshow";
 const APP_VARIANT = 'talkshow';
 // AUDIO DELIVERY (struktur GPT Commercial): menentukan jenis audio default tiap shot
 // Talk Show: deskripsi tanpa kata "kamera" (gaya panggung dilarang menatap lensa), default Lipsync

@@ -17,7 +17,7 @@ import {
 // Perubahan logic hanya di titik yang ditandai "// FIX" (bug flow, tidak mengubah teks prompt)
 // =====================================================================================
 
-const APP_NAME = "AI UGC Studio · Stand Up Comedy";
+const APP_NAME = "Storyboard Stand Up Comedy by Jaleee";
 // MUSIK: default toggle musik latar (BGM) untuk app ini
 const MUSIC_DEFAULT = false;
 // CARA REKAM: tampilkan pilihan Cara Rekam di app ini (Talk Show: disembunyikan, kamera sudah diatur gaya panggung)
@@ -866,7 +866,7 @@ const Navbar = ({ onReset }: { onReset?: any }) => (
 
 const SectionTitle = ({ title, subtitle }) => (
   <div className="stj-card p-6 md:p-7 animate-in fade-in slide-in-from-bottom-4 duration-700" style={{ borderTop: '3px solid #f59e0b', background: 'linear-gradient(180deg,#181c29 0%,#131621 100%)' }}>
-    <span className="stj-eyebrow">AI UGC Studio · Stand Up Comedy</span>
+    <span className="stj-eyebrow">Storyboard Stand Up Comedy by Jaleee</span>
     <h2 className="font-jakarta text-[26px] md:text-[32px] font-bold leading-tight text-white mt-3 mb-2">{title}</h2>
     {subtitle && <p className="font-inter text-zinc-400 text-sm leading-relaxed max-w-[52ch]">{subtitle}</p>}
   </div>
