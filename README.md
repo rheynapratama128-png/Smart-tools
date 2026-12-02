@@ -1,11 +1,12 @@
 # Smart Tools by Jaleee
 
-Kumpulan tools AI UGC Studio & Character Sheet Studio.
+Kumpulan tools Storyboard by Jaleee & Character Sheet Studio.
 
 ## Isi repository
 
 - `canvas/` — file yang dipakai di dalam Gemini Canvas (API key terisi otomatis oleh Canvas):
   - `Stotyboard_talkshow.tsx` — Storyboard Talk Show (semua gaya dalam satu file)
+  - `Stotyboard_Influencer.tsx` — Storyboard Influencer by Jaleee
 - `luar-canvas/` — file yang bisa jalan di luar Canvas (browser biasa / hosting sendiri), sudah ada kolom API Key Gemini:
   - `character_sheet_studio.html` — Character Sheet Studio
   - `Smart_Tools_by_Jaleee.html` — Smart Tools by Jaleee
