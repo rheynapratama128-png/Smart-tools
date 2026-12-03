@@ -978,52 +978,74 @@ const LayoutWrapper = ({ children, className = "" }) => (
   </div>
 );
 
-const Navbar = ({ onBack, onViewResult, onReset }) => (
-  <div className="absolute top-0 left-0 right-0 z-50 px-4 md:px-8 py-4 md:py-6 flex items-center justify-between pointer-events-none bg-gradient-to-b from-zinc-950/90 to-transparent">
-    <div className="flex items-center gap-3 pointer-events-auto">
-      <img src="https://cdn.scalev.id/uploads/1779184445/Ua7NpamhCu3Zxm2LVOHaDw/1779184445172-Desain-tanpa-judul-(3).webp" alt="Logo" className="w-8 h-8 md:w-10 md:h-10 object-contain drop-shadow-lg rounded-full mix-blend-screen" />
-      <div className="hidden md:flex flex-col">
-        <div className="flex items-center gap-2">
-          <span className="font-jakarta font-bold tracking-tight text-lg leading-none text-white">{APP_NAME}</span>
-        </div>
-      </div>
-      <div className="flex items-center gap-2 md:hidden">
-        <span className="font-jakarta font-bold tracking-tight text-sm text-white">{APP_SHORT}</span>
+const Navbar = ({ onBack, onViewResult, onReset, step = 1 }) => {
+  // Stepper ala Smart Tools: 1 Pilih Gaya (amber) · 2 Siapkan Aset (rose) · 3 Storyboard & Export (cyan)
+  const steps = [
+    { n: 1, title: 'Pilih Gaya', sub: 'Gaya konten', active: 'bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-[0_6px_20px_-4px_rgba(245,158,11,0.45)] border-transparent', num: 'bg-black/20 text-black border-transparent' },
+    { n: 2, title: 'Siapkan Aset', sub: 'Talent · Produk', active: 'bg-gradient-to-r from-rose-500 to-rose-600 text-white shadow-[0_6px_20px_-4px_rgba(236,72,153,0.45)] border-transparent', num: 'bg-black/20 text-white border-transparent' },
+    { n: 3, title: 'Storyboard & Export', sub: 'Storyboard siap pakai', active: 'bg-gradient-to-r from-cyan-500 to-cyan-600 text-white shadow-[0_6px_20px_-4px_rgba(6,182,212,0.45)] border-transparent', num: 'bg-black/20 text-white border-transparent' },
+  ];
+  return (
+  <div className="absolute top-0 left-0 right-0 z-50 px-4 md:px-8 pt-4 md:pt-5 pointer-events-none">
+    <div className="bg-zinc-900/85 backdrop-blur-md border border-white/10 rounded-2xl px-4 md:px-5 py-3 shadow-[0_16px_36px_-10px_rgba(0,0,0,0.75)] flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+    <div className="flex items-center gap-3">
+      <span className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 text-white flex items-center justify-center font-jakarta font-bold text-lg md:text-xl shadow-[0_4px_14px_rgba(236,72,153,0.35)] shrink-0">J</span>
+      <div className="flex flex-col leading-tight">
+        <span className="font-jakarta font-bold tracking-tight text-sm md:text-base text-white">Storyboard Influencer</span>
+        <span className="text-[11px] font-semibold text-zinc-500">by Jaleee</span>
       </div>
     </div>
-    <div className="flex items-center gap-3 pointer-events-auto">
+    <div className="hidden lg:flex items-center gap-2 flex-1 justify-center max-w-xl">
+      {steps.map((s) => (
+        <div key={s.n} className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border transition-all ${s.n === step ? s.active : 'bg-zinc-900/60 border-white/10 text-zinc-400'}`}>
+          <span className={`w-6 h-6 rounded-lg flex items-center justify-center font-mono text-xs font-bold shrink-0 border ${s.n === step ? s.num : 'bg-zinc-800 text-zinc-300 border-white/10'}`}>{s.n}</span>
+          <span className="text-left">
+            <b className="block text-xs font-bold leading-tight">{s.title}</b>
+            <small className="block text-[10px] opacity-70 leading-tight">{s.sub}</small>
+          </span>
+        </div>
+      ))}
+    </div>
+    <div className="flex items-center gap-2">
       {onViewResult && (
-        <button type="button" onClick={() => { playClick(); onViewResult(); }} className="font-inter backdrop-blur-md bg-white/10 text-white border border-white/20 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)]"><Eye className="w-3 h-3" /> Result</button>
+        <button type="button" onClick={() => { playClick(); onViewResult(); }} className="font-inter backdrop-blur-md bg-white/10 text-white border border-white/20 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.1)]"><Eye className="w-3 h-3" /> Lihat Hasil</button>
       )}
       {onReset && (
-        <button type="button" onClick={() => { playClick(); onReset(); }} className="font-inter backdrop-blur-md bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium uppercase tracking-widest hover:bg-white/10 hover:text-white hover:border-white/30 transition-all duration-300 group active:scale-95"><RotateCcw className="w-3 h-3 group-hover:-rotate-180 transition-transform duration-500" /> Reset</button>
+        <button type="button" onClick={() => { playClick(); onReset(); }} className="font-inter backdrop-blur-md bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium uppercase tracking-widest hover:bg-white/10 hover:text-white hover:border-white/30 transition-all duration-300 group active:scale-95"><RotateCcw className="w-3 h-3 group-hover:-rotate-180 transition-transform duration-500" /> Sesi baru</button>
       )}
       {onBack && (
-        <button type="button" onClick={() => { playClick(); onBack(); }} className="font-inter backdrop-blur-md bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 group active:scale-95"><ChevronLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" /> Back</button>
+        <button type="button" onClick={() => { playClick(); onBack(); }} className="font-inter backdrop-blur-md bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300 group active:scale-95"><ChevronLeft className="w-3 h-3 group-hover:-translate-x-1 transition-transform" /> Kembali</button>
       )}
     </div>
+    </div>
   </div>
-);
+  );
+};
 
-const SectionTitle = ({ title, subtitle }) => (
+const SectionTitle = ({ title, subtitle, num, accent = 'amber' }) => (
   <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
-    <h2 className="font-jakarta text-3xl md:text-5xl font-semibold tracking-tight text-white mb-2 text-rainbow">{title}</h2>
-    {subtitle && <p className="font-inter text-zinc-500 text-sm md:text-lg font-light leading-relaxed max-w-xl">{subtitle}</p>}
+    <h2 className="font-jakarta text-3xl md:text-5xl font-semibold tracking-tight mb-2 flex items-center gap-3">
+      {num && (
+        <span className={`inline-flex items-center justify-center w-9 h-9 md:w-11 md:h-11 rounded-xl font-mono text-sm md:text-base font-bold shrink-0 border ${accent === 'rose' ? 'bg-rose-500/15 text-rose-400 border-rose-500/30' : accent === 'cyan' ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30' : 'bg-amber-500/15 text-amber-400 border-amber-500/30'}`}>{num}</span>
+      )}
+      <span className="text-rainbow">{title}</span>
+    </h2>
+    {subtitle && <p className="font-inter text-zinc-500 text-sm md:text-lg font-light leading-relaxed max-w-xl border-b border-white/5 pb-4">{subtitle}</p>}
   </div>
 );
 
 const UploadZone = ({ image, onClick, label, icon: Icon, aspect = "square", disabled = false }) => (
   <div className={`space-y-3 group font-inter ${disabled ? 'opacity-40 pointer-events-none' : ''}`}>
     <div className="flex justify-between items-baseline px-1">
-      <span className="text-[10px] md:text-xs font-bold tracking-widest text-zinc-500 uppercase">{label}</span>
-      {image && <span className="text-[10px] text-white font-bold uppercase tracking-wider flex items-center gap-1"><CheckCircle2 className="w-3 h-3"/> Ready</span>}
+      <span className="text-[10px] md:text-xs font-bold tracking-widest text-zinc-400 uppercase flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block shrink-0" />{label}</span>
+      {image && <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider flex items-center gap-1"><CheckCircle2 className="w-3 h-3"/> Siap</span>}
     </div>
-    <div onClick={() => { if (!disabled) { playClick(); onClick(); } }} className={`relative w-full ${aspect === '9:16' ? 'aspect-[9/16]' : 'aspect-square'} rounded-2xl overflow-hidden transition-all duration-500 border border-white/5 bg-zinc-900/20 ${!disabled ? 'cursor-pointer group-hover:border-white/30 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] group-hover:bg-white/5' : ''}`}>
+    <div onClick={() => { if (!disabled) { playClick(); onClick(); } }} className={`relative w-full ${aspect === '9:16' ? 'aspect-[9/16]' : 'aspect-square'} rounded-2xl overflow-hidden transition-all duration-500 border border-dashed border-white/20 bg-zinc-900/30 ${!disabled ? 'cursor-pointer group-hover:border-amber-500/60 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.12)] group-hover:bg-white/5' : ''}`}>
       {image ? (
         <>
           <img src={image} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 scale-100 group-hover:scale-105" />
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
-            <span className="px-4 py-2 rounded-full border border-white/30 bg-black/80 text-xs font-medium text-white backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.3)]">Change</span>
+            <span className="px-4 py-2 rounded-full border border-white/30 bg-black/80 text-xs font-medium text-white backdrop-blur-md shadow-[0_0_15px_rgba(255,255,255,0.3)]">Ganti</span>
           </div>
           <div className="absolute bottom-2 right-2 md:hidden">
             <div className="bg-white rounded-full p-1"><CheckCircle2 className="w-3 h-3 text-black" /></div>
@@ -1034,7 +1056,14 @@ const UploadZone = ({ image, onClick, label, icon: Icon, aspect = "square", disa
           <div className={`w-12 h-12 md:w-16 md:h-16 rounded-full border border-white/5 flex items-center justify-center bg-white/5 text-zinc-500 transition-all duration-500 shadow-2xl ${!disabled ? 'group-hover:text-white group-hover:border-white/30 group-hover:scale-110' : ''}`}>
             <Icon className="w-5 h-5 md:w-6 md:h-6" />
           </div>
-          <p className={`text-[10px] md:text-xs text-zinc-600 font-medium tracking-wide transition-colors ${!disabled ? 'group-hover:text-white' : ''}`}>{disabled ? 'NONAKTIF' : 'TAP TO UPLOAD'}</p>
+          {disabled ? (
+            <p className="text-[10px] md:text-xs text-zinc-600 font-medium tracking-wide">Nonaktif</p>
+          ) : (
+            <div className="space-y-1">
+              <p className="text-[10px] md:text-xs text-zinc-400 font-bold tracking-wide transition-colors group-hover:text-white">Ketuk untuk unggah</p>
+              <p className="text-[10px] text-zinc-600">JPG atau PNG</p>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -1042,7 +1071,7 @@ const UploadZone = ({ image, onClick, label, icon: Icon, aspect = "square", disa
 );
 
 const ButtonCTA = ({ onClick, children, disabled }) => (
-  <button type="button" onClick={() => { playClick(); onClick(); }} disabled={disabled} className={`font-inter relative w-full py-4 md:py-5 px-8 bg-white text-black font-bold text-xs md:text-sm tracking-widest uppercase rounded-full hover:scale-[1.01] active:scale-[0.98] transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] border border-transparent card-rainbow`}>
+  <button type="button" onClick={() => { playClick(); onClick(); }} disabled={disabled} className={`font-inter relative w-full min-h-[50px] py-3.5 px-6 bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-sm rounded-2xl hover:brightness-110 active:scale-[0.98] transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:brightness-100 flex items-center justify-center gap-2 shadow-[0_8px_22px_-6px_rgba(245,158,11,0.5)]`}>
     {children}
   </button>
 );
@@ -1051,7 +1080,7 @@ const OptionButton = ({ active, onClick, title, sub, recommended = false, dimmed
   <button
     type="button"
     onClick={() => { playClick(); onClick(); }}
-    className={`relative w-full h-full min-h-[64px] flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border transition-all duration-300 text-center ${active ? 'card-rainbow bg-white/10 border-white/50 text-white shadow-[0_0_15px_rgba(255,255,255,0.15)]' : 'bg-black/20 border-white/10 text-zinc-400 hover:border-white/30 hover:text-zinc-300'} ${dimmed && !active ? 'opacity-40 hover:opacity-70' : ''}`}
+    className={`relative w-full h-full min-h-[64px] flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border transition-all duration-300 text-center ${active ? 'bg-amber-500 border-amber-500 text-black shadow-[0_4px_14px_-4px_rgba(245,158,11,0.55)]' : 'bg-black/20 border-white/10 text-zinc-400 hover:border-white/30 hover:text-zinc-300'} ${dimmed && !active ? 'opacity-40 hover:opacity-70' : ''}`}
   >
     {recommended && (
       <span className={`absolute -top-2 left-2 z-20 text-[8px] font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-wider ${active ? 'bg-amber-500 text-black' : 'bg-zinc-900 border border-amber-500/40 text-amber-500'}`}>⭐ Recommended</span>
@@ -1062,8 +1091,8 @@ const OptionButton = ({ active, onClick, title, sub, recommended = false, dimmed
   </button>
 );
 
-const selectClass = "w-full appearance-none bg-zinc-900/30 border border-white/10 rounded-2xl px-6 py-5 text-sm text-white focus:outline-none focus:border-white/50 focus:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all cursor-pointer font-medium hover:bg-zinc-900/50";
-const labelClass = "text-[10px] md:text-xs font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2";
+const selectClass = "w-full appearance-none bg-zinc-900/60 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-amber-500/60 transition-all cursor-pointer font-medium hover:bg-zinc-900/80";
+const labelClass = "text-xs font-bold text-zinc-200 flex items-center gap-2";
 
 // BRIEF AI (fitur baru): label app, angle acak (variasi), contoh format brief
 const BRIEF_APP_LABEL = 'konten influencer / kreator di media sosial (organik, bukan iklan TV)';
@@ -3568,9 +3597,11 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 via-zinc-950/30 to-transparent"></div>
                 <div className="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
               </div>
-              <div className="relative z-10 flex flex-col items-center gap-12 mt-20">
-                <h1 className="font-jakarta text-8xl md:text-9xl font-semibold tracking-tighter text-transparent select-none drop-shadow-2xl animate-in fade-in slide-in-from-bottom-4 zoom-in-[0.98] duration-[2000ms] ease-out fill-mode-both pb-2 text-rainbow">Welcome!</h1>
-                <button type="button" onClick={handleStart} className="font-inter px-10 py-4 bg-white text-black rounded-full font-bold text-sm tracking-widest uppercase hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:shadow-[0_0_50px_rgba(255,255,255,0.4)] border border-transparent animate-in fade-in slide-in-from-bottom-4 duration-[2000ms] delay-[500ms] ease-out fill-mode-both btn-rainbow-hover">Mulai Studio</button>
+              <div className="relative z-10 flex flex-col items-center gap-6 mt-20 max-w-2xl">
+                <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-full">Studio Storyboard AI</span>
+                <h1 className="font-jakarta text-5xl md:text-7xl font-bold tracking-tight text-white text-center leading-tight animate-in fade-in slide-in-from-bottom-4 zoom-in-[0.98] duration-[2000ms] ease-out fill-mode-both">Storyboard Influencer <span className="text-rainbow">by Jaleee</span></h1>
+                <p className="font-inter text-sm md:text-base text-zinc-400 font-light leading-relaxed text-center max-w-xl animate-in fade-in slide-in-from-bottom-4 duration-[2000ms] delay-[300ms] ease-out fill-mode-both">Pilih gaya konten, siapkan foto talent dan produk, lalu buat storyboard video influencer yang konsisten — siap diekspor.</p>
+                <button type="button" onClick={handleStart} className="font-inter px-10 py-4 bg-gradient-to-r from-amber-500 to-amber-600 text-black rounded-2xl font-bold text-sm hover:brightness-110 active:scale-95 transition-all duration-300 shadow-[0_8px_22px_-6px_rgba(245,158,11,0.5)] animate-in fade-in slide-in-from-bottom-4 duration-[2000ms] delay-[500ms] ease-out fill-mode-both">Mulai Studio →</button>
               </div>
               <div className="absolute bottom-10 flex items-center gap-2 opacity-50 z-10 animate-in fade-in duration-[2000ms] delay-[1000ms] fill-mode-both"><span className="font-inter text-[10px] text-zinc-500 uppercase tracking-widest">{APP_NAME}</span></div>
             </div>
@@ -3582,21 +3613,26 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
         const DisplayIcon = displayMode.icon;
         return (
           <LayoutWrapper>
-            <Navbar onBack={() => setView('welcome')} onReset={handleResetAndNew} />
+            <Navbar onBack={() => setView('welcome')} onReset={handleResetAndNew} step={1} />
             <div className="flex-grow flex flex-col justify-center px-4 pt-32 pb-12 md:px-12 md:pt-40 lg:px-24">
               <div className="max-w-7xl mx-auto w-full">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6 border-b border-white/5 pb-8">
-                  <SectionTitle title="Pilih Gaya Konten" subtitle={`Tentukan gaya konten untuk ${APP_SHORT} Anda.`} />
-                  <div className="hidden md:flex items-center gap-3 text-zinc-500 font-inter">
-                    <span className="text-[10px] font-bold tracking-widest uppercase text-white">01</span><div className="w-16 h-px bg-zinc-800"></div><span className="text-[10px] font-bold tracking-widest uppercase opacity-50">03</span>
-                  </div>
+                <div className="mb-8 md:mb-10">
+                  <SectionTitle num="1" accent="amber" title="Pilih Gaya Konten" subtitle="Pilih satu gaya konten — gaya inilah yang menentukan alur, kamera, dan naskah storyboard kamu." />
+                  <details className="bg-zinc-900/50 border border-white/5 rounded-2xl mt-6">
+                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-3 px-5 py-4 font-jakarta text-sm md:text-base font-bold text-white">Panduan Singkat 3 Langkah<span className="text-[11px] font-bold text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full shrink-0">Baca panduan</span></summary>
+                    <div className="px-5 pb-5 pt-1 grid gap-3 md:grid-cols-3 border-t border-white/5">
+                      <div className="bg-zinc-950/60 border border-white/5 rounded-xl p-4"><h4 className="font-jakarta text-sm font-bold text-white mb-1">1. Pilih Gaya</h4><p className="text-xs text-zinc-400 leading-relaxed">Pilih satu gaya konten — UGC TikTok, Vlogging, POV Review, dan lainnya. Gaya menentukan alur dan kamera storyboard.</p></div>
+                      <div className="bg-zinc-950/60 border border-white/5 rounded-xl p-4"><h4 className="font-jakarta text-sm font-bold text-white mb-1">2. Siapkan Aset</h4><p className="text-xs text-zinc-400 leading-relaxed">Unggah foto talent (wajib) dan foto produk (opsional). Nyalakan tombol produk kalau storyboard menampilkan produk.</p></div>
+                      <div className="bg-zinc-950/60 border border-white/5 rounded-xl p-4"><h4 className="font-jakarta text-sm font-bold text-white mb-1">3. Storyboard &amp; Export</h4><p className="text-xs text-zinc-400 leading-relaxed">Isi brief, atur latar dan kamera, lalu generate. Unduh storyboard sebagai ZIP.</p></div>
+                    </div>
+                  </details>
                 </div>
                 <div className="flex flex-col md:flex-row gap-6 lg:gap-10 animate-in fade-in slide-in-from-bottom-12 duration-1000 ease-out fill-mode-backwards h-auto md:h-[60vh] min-h-[500px]">
                   <div className="w-full md:w-[35%] lg:w-[30%] flex flex-col gap-3 overflow-y-auto custom-scrollbar pr-2 pb-4 md:pb-0 font-inter">
                      {modes.map((mode) => {
                         const isActive = displayMode.key === mode.key; const CurrentIcon = mode.icon;
                         return (
-                          <button key={mode.key} type="button" onClick={() => { playClick(); setSelectedMode(mode); }} className={`flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 text-left group ${isActive ? 'card-rainbow bg-white text-black border-transparent shadow-[0_0_20px_rgba(255,255,255,0.2)]' : 'bg-zinc-900/50 border-white/5 hover:bg-white/10 hover:border-white/20'}`}>
+                          <button key={mode.key} type="button" onClick={() => { playClick(); setSelectedMode(mode); }} className={`flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 text-left group ${isActive ? 'bg-amber-500 text-black border-transparent shadow-[0_0_20px_rgba(245,158,11,0.35)]' : 'bg-zinc-900/50 border-white/5 hover:bg-white/10 hover:border-white/20'}`}>
                             <div className="flex items-center gap-4 flex-1 pr-2">
                                 <div className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-colors ${isActive ? 'bg-black/10' : 'bg-black/40 border border-white/10 text-zinc-400 group-hover:text-white'}`}><CurrentIcon className="w-5 h-5" /></div>
                                 <div className="flex flex-col flex-1">
@@ -3669,7 +3705,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                                   audioDelivery: getAudioDefault(mode.style) // AUDIO DELIVERY: POV Review = VO
                               }));
                               setView('upload-setup');
-                           }}>Pilih Mode Ini & Lanjutkan</ButtonCTA>
+                           }}>Pilih Gaya Ini & Lanjutkan →</ButtonCTA>
                         </div>
                      </div>
                   </div>
@@ -3703,81 +3739,106 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
             if (!original) return null;
             const title = 'Detail Talent';
             return (
-              <div key={slot} className="bg-zinc-900/50 border border-white/5 rounded-2xl p-6 space-y-4 animate-in fade-in slide-in-from-bottom-4">
+              <div key={slot} className="bg-zinc-950/60 border border-white/5 rounded-xl p-4 space-y-3 animate-in fade-in slide-in-from-bottom-4">
                   <div className="flex items-center justify-between">
-                      <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest flex items-center gap-2"><Camera className="w-4 h-4" /> {title}</label>
-                      {analyzing && (<span className="text-[10px] text-white flex items-center gap-2 animate-pulse"><Sparkles className="w-3 h-3" /> AI Analyzing...</span>)}
+                      <label className="text-xs font-bold text-zinc-200 flex items-center gap-2"><Camera className="w-4 h-4 text-amber-400" /> {title}</label>
+                      {analyzing && (<span className="text-[10px] text-white flex items-center gap-2 animate-pulse"><Sparkles className="w-3 h-3" /> AI menganalisis…</span>)}
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <select value={info.gender} onChange={(e) => setInfo(prev => ({ ...prev, gender: e.target.value }))} className="w-full bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-white/50 transition-all font-medium">
-                          <option value="" className="bg-zinc-900">Gender</option>
+                          <option value="" className="bg-zinc-900">Pilih gender</option>
                           <option value="Wanita" className="bg-zinc-900">Wanita</option>
                           <option value="Pria" className="bg-zinc-900">Pria</option>
                       </select>
-                      <input type="text" value={info.hair} onChange={(e) => setInfo(prev => ({ ...prev, hair: e.target.value }))} placeholder="Rambut (Cth: long straight black hair)" className="w-full bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-white/50 transition-all font-medium" />
+                      <input type="text" value={info.hair} onChange={(e) => setInfo(prev => ({ ...prev, hair: e.target.value }))} placeholder="Contoh: rambut hitam panjang lurus" className="w-full bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-white/50 transition-all font-medium" />
                   </div>
+                  <p className="text-[11px] text-zinc-500 leading-relaxed">Diisi otomatis dari foto — koreksi kalau ada yang kurang pas.</p>
               </div>
             );
         };
 
         return (
           <LayoutWrapper>
-            <Navbar onBack={() => setView('mode-selection')} onReset={handleResetAndNew} />
+            <Navbar onBack={() => setView('mode-selection')} onReset={handleResetAndNew} step={2} />
             <div className="flex-grow flex flex-col px-4 pt-32 pb-12 md:px-12 md:pt-40 lg:px-24 font-inter">
-               <div className="max-w-4xl mx-auto w-full flex flex-col gap-10">
-                  <SectionTitle title="Aset Visual" subtitle={`Siapkan aset gambar untuk gaya ${selectedMode?.title}.`} />
+               <div className="max-w-6xl mx-auto w-full flex flex-col gap-6 md:gap-8">
+                  <SectionTitle num="2" accent="rose" title="Siapkan Aset" subtitle="Unggah foto talent (wajib) dan foto produk (opsional). Foto inilah yang menjaga karakter kamu tetap konsisten dari shot ke shot." />
 
-                  {selectedMode?.id === 'storyboard_builder' && (
-                    <label className="flex items-center justify-between w-full p-5 md:p-6 bg-zinc-900/50 border border-white/5 rounded-2xl cursor-pointer hover:bg-zinc-900/70 transition-all animate-in fade-in slide-in-from-bottom-4">
-                      <div className="flex flex-col gap-1 pr-4">
-                        <span className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2"><Package className="w-4 h-4"/> Sertakan Produk (Opsional)</span>
-                        <span className="text-xs text-zinc-500">Nyalakan jika storyboard ini melibatkan interaksi dengan produk khusus.</span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    {/* KARTU 1 — TALENT (ala Smart Tools: Kartu Influencer) */}
+                    <section className="bg-zinc-900/50 border border-white/5 border-t-2 border-t-amber-500/70 rounded-2xl p-5 md:p-6 space-y-5">
+                      <div>
+                        <h2 className="font-jakarta text-lg md:text-xl font-bold text-white flex items-center gap-2.5"><span className="inline-flex items-center justify-center w-7 h-7 rounded-lg font-mono text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">1</span> Kartu Talent</h2>
+                        <p className="text-xs md:text-sm text-zinc-400 mt-2 pb-4 border-b border-white/5">Simpan sekali, pakai untuk semua video. Foto talent menjaga karakter kamu tetap konsisten.</p>
                       </div>
-                      <div className="relative inline-flex items-center shrink-0">
-                        <input type="checkbox" className="sr-only peer" checked={isProductEnabled} onChange={() => { playClick(); setIsProductEnabled(!isProductEnabled); }} />
-                        <div className="w-11 h-6 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-zinc-400"></div>
-                      </div>
-                    </label>
-                  )}
+                      <UploadZone label="Foto Talent — Wajib" image={modelImage} onClick={() => modelInputRef.current?.click()} icon={Camera} />
+                      {/* DETAIL TALENT (foto upload tidak diubah) */}
+                      {talentSlots.map(slot => renderTalentCard(slot))}
+                    </section>
 
-                  <div className="grid gap-4 md:gap-8 grid-cols-2">
-                    <UploadZone label="01. Karakter (Wajib)" image={modelImage} onClick={() => modelInputRef.current?.click()} icon={Camera} />
-                    {isProductEnabled ? (
-                      <UploadZone label="02. Product (Opsional)" image={productImage} onClick={() => productInputRef.current?.click()} icon={Package} />
-                    ) : (
-                      <UploadZone label="02. Produk Dimatikan" image={null} onClick={() => {}} icon={Package} disabled={true} />
-                    )}
+                    {/* KARTU 2 — PRODUK (ala Smart Tools: Produk Opsional) */}
+                    <section className="bg-zinc-900/50 border border-white/5 border-t-2 border-t-rose-500/70 rounded-2xl p-5 md:p-6 space-y-5">
+                      <div>
+                        <h2 className="font-jakarta text-lg md:text-xl font-bold text-white flex items-center gap-2.5"><span className="inline-flex items-center justify-center w-7 h-7 rounded-lg font-mono text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 shrink-0">2</span> Produk <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Opsional</span></h2>
+                        <p className="text-xs md:text-sm text-zinc-400 mt-2 pb-4 border-b border-white/5">Ada produk? Unggah di sini. Tidak ada produk? Lewati saja, aplikasi tetap berjalan.</p>
+                      </div>
+                      {selectedMode?.id === 'storyboard_builder' && (
+                        <label className="flex items-center justify-between w-full p-4 bg-zinc-950/60 border border-white/10 rounded-xl cursor-pointer hover:border-amber-500/40 transition-all">
+                          <div className="flex flex-col gap-1 pr-4">
+                            <span className="text-xs font-bold text-white flex items-center gap-2"><Package className="w-4 h-4 text-amber-400"/> Tambah Produk (Opsional)</span>
+                            <span className="text-xs text-zinc-500">Nyalakan kalau storyboard ini menampilkan produk tertentu.</span>
+                          </div>
+                          <div className="relative inline-flex items-center shrink-0">
+                            <input type="checkbox" className="sr-only peer" checked={isProductEnabled} onChange={() => { playClick(); setIsProductEnabled(!isProductEnabled); }} />
+                            <div className="w-11 h-6 bg-zinc-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                          </div>
+                        </label>
+                      )}
+                      {isProductEnabled ? (
+                        <UploadZone label="Foto Produk — Opsional" image={productImage} onClick={() => productInputRef.current?.click()} icon={Package} />
+                      ) : (
+                        <UploadZone label="Produk Dimatikan" image={null} onClick={() => {}} icon={Package} disabled={true} />
+                      )}
+
+                      {/* PRODUK MATI: kartu detail gelap & tidak bisa diedit (cerita cukup ditulis di Brief) */}
+                      <div aria-disabled={isSubjectMode} className={`bg-zinc-950/60 border border-white/5 rounded-xl p-4 space-y-3 animate-in fade-in slide-in-from-bottom-4 ${isSubjectMode ? 'opacity-40 pointer-events-none select-none' : ''}`}>
+                          <div className="flex items-center justify-between">
+                              <label className="text-xs font-bold text-zinc-200 flex items-center gap-2"><FileText className="w-4 h-4 text-rose-400" /> Detail {isSubjectMode ? "Subjek / Konteks" : "Produk / Konteks"}</label>
+                              {isAnalyzingProduct && (<span className="text-[10px] text-white flex items-center gap-2 animate-pulse"><Sparkles className="w-3 h-3" /> AI menganalisis…</span>)}
+                          </div>
+                          <div className="space-y-3">
+                              <div className="space-y-1.5">
+                                  <label className="text-xs font-bold text-zinc-200">Nama produk</label>
+                                  <input type="text" disabled={isSubjectMode} value={isSubjectMode ? '' : productName} onChange={(e) => setProductName(e.target.value)} placeholder={isSubjectMode ? "Produk dimatikan — tulis cerita di Brief" : "Contoh: Sepatu Lari X"} className="w-full bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-amber-500/60 transition-all font-medium" />
+                              </div>
+                              <div className="space-y-1.5">
+                                  <label className="text-xs font-bold text-zinc-200">Deskripsi produk (opsional)</label>
+                                  <textarea disabled={isSubjectMode} value={isSubjectMode ? '' : productDesc} onChange={(e) => setProductDesc(e.target.value)} placeholder={isSubjectMode ? "Tidak dipakai saat produk dimatikan" : "Contoh: sepatu putih, sol oranye, logo hitam di samping"} className="w-full h-20 bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-zinc-400 focus:outline-none focus:border-amber-500/60 transition-all resize-none" />
+                              </div>
+                          </div>
+                          <p className="text-[11px] text-zinc-500 leading-relaxed">Nama dan deskripsi dipakai AI agar produk tetap konsisten di semua shot.</p>
+                          <div className="flex justify-end pt-2">
+                              <button type="button" onClick={() => { playClick(); setIsProductConfirmed(true); }} disabled={(!productName && selectedMode?.id !== 'storyboard_builder') || isProductConfirmed || isAnalyzingProduct} className={`px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2 ${isProductConfirmed ? 'bg-green-500/20 text-green-400 border border-green-500/30 cursor-default' : 'bg-amber-500 text-black hover:bg-amber-400 border border-transparent shadow-[0_4px_14px_-4px_rgba(245,158,11,0.55)]'} disabled:opacity-50 disabled:cursor-not-allowed`}>
+                                  {isAnalyzingProduct ? (<><Loader2 className="w-4 h-4 animate-spin" /> Menganalisis…</>) : isProductConfirmed ? (<><CheckCircle2 className="w-4 h-4" /> Tersimpan</>) : ("Simpan Info Produk")}
+                              </button>
+                          </div>
+                      </div>
+                    </section>
                   </div>
 
                   <input type="file" ref={modelInputRef} onChange={handleModelUpload} className="hidden" accept="image/*" />
                   <input type="file" ref={productInputRef} onChange={handleProductUpload} className="hidden" accept="image/*" />
 
-                  {/* DETAIL TALENT (foto upload tidak diubah) */}
-                  {talentSlots.map(slot => renderTalentCard(slot))}
-
-                  {/* PRODUK MATI: kartu detail gelap & tidak bisa diedit (cerita cukup ditulis di Brief) */}
-                  <div aria-disabled={isSubjectMode} className={`bg-zinc-900/50 border border-white/5 rounded-2xl p-6 space-y-4 animate-in fade-in slide-in-from-bottom-4 ${isSubjectMode ? 'opacity-40 pointer-events-none select-none' : ''}`}>
-                      <div className="flex items-center justify-between">
-                          <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest flex items-center gap-2"><FileText className="w-4 h-4" /> Detail {isSubjectMode ? "Subjek / Konteks" : "Produk / Konteks"}</label>
-                          {isAnalyzingProduct && (<span className="text-[10px] text-white flex items-center gap-2 animate-pulse"><Sparkles className="w-3 h-3" /> AI Analyzing...</span>)}
-                      </div>
-                      <div className="space-y-3">
-                          <input type="text" disabled={isSubjectMode} value={isSubjectMode ? '' : productName} onChange={(e) => setProductName(e.target.value)} placeholder={isSubjectMode ? "Produk dimatikan — tulis cerita di Brief" : "Nama Produk (Cth: Sepatu Lari X)"} className="w-full bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-white focus:outline-none focus:border-white/50 focus:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all font-medium" />
-                          <textarea disabled={isSubjectMode} value={isSubjectMode ? '' : productDesc} onChange={(e) => setProductDesc(e.target.value)} placeholder={isSubjectMode ? "Tidak dipakai saat produk dimatikan" : "Deskripsi detail produk agar tetap konsisten..."} className="w-full h-20 bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-sm text-zinc-400 focus:outline-none focus:border-white/50 focus:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all resize-none" />
-                      </div>
-                      <div className="flex justify-end pt-2">
-                          <button type="button" onClick={() => { playClick(); setIsProductConfirmed(true); }} disabled={(!productName && selectedMode?.id !== 'storyboard_builder') || isProductConfirmed || isAnalyzingProduct} className={`px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2 ${isProductConfirmed ? 'bg-green-500/20 text-green-400 border border-green-500/30 cursor-default' : 'bg-white text-black hover:bg-zinc-200 border border-transparent shadow-[0_0_15px_rgba(255,255,255,0.2)]'} disabled:opacity-50 disabled:cursor-not-allowed`}>
-                              {isAnalyzingProduct ? (<><Loader2 className="w-4 h-4 animate-spin" /> Analyzing</>) : isProductConfirmed ? (<><CheckCircle2 className="w-4 h-4" /> Confirmed</>) : ("Confirm Info")}
-                          </button>
-                      </div>
+                  <div className="flex items-start gap-3 bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3">
+                    <p className="text-xs text-zinc-300 leading-relaxed"><b className="text-amber-400">Tips Persiapan:</b> Gunakan foto talent yang jelas wajahnya dan foto produk dengan latar bersih — hasil storyboard lebih konsisten.</p>
                   </div>
 
                   <div className="pt-4 pb-10">
                      <ButtonCTA disabled={!isUploadComplete || (!isProductConfirmed && selectedMode?.id !== 'character_builder' && !isSubjectMode) || isAnalyzingProduct} onClick={() => setView('config')}>
-                        Lanjutkan
+                        Lanjut ke Konfigurasi →
                      </ButtonCTA>
                      {!isProductConfirmed && isUploadComplete && !isAnalyzingProduct && selectedMode?.id !== 'character_builder' && !isSubjectMode && (
-                         <p className="text-center text-[10px] text-zinc-600 mt-3 animate-pulse">Mohon konfirmasi info untuk lanjut</p>
+                         <p className="text-center text-[10px] text-zinc-600 mt-3 animate-pulse">Simpan info produk dulu untuk lanjut</p>
                      )}
                   </div>
                </div>
@@ -3793,10 +3854,10 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
         const anyLookLoading = lookSlotsView.some(slot => looks[slot].loading);
         return (
           <LayoutWrapper>
-            <Navbar onBack={() => setView('config')} onReset={handleResetAndNew} />
+            <Navbar onBack={() => setView('config')} onReset={handleResetAndNew} step={2} />
             <div className="flex-grow flex flex-col px-4 pt-32 pb-12 md:px-12 md:pt-40 lg:px-24 font-inter">
               <div className="max-w-4xl mx-auto w-full flex flex-col gap-10">
-                <SectionTitle title="Look Talent" subtitle="Baju dipilih Script AI sesuai gaya konten, brief, dan background. Setujui look ini sebagai acuan baju untuk semua shot dan regenerate." />
+                <SectionTitle num="2" accent="rose" title="Look Talent" subtitle="Baju dipilih Script AI sesuai gaya konten. Setujui look ini sebagai acuan baju untuk semua shot." />
 
                 {lookPhase === 'script' ? (
                   <div className="bg-zinc-900/50 border border-white/5 rounded-2xl p-10 flex flex-col items-center gap-4">
@@ -3816,7 +3877,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                             {look.approved && (<span className="absolute top-2 left-2 text-[8px] font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-wider bg-green-500/20 text-green-400">Disetujui</span>)}
                           </div>
                           <div className="space-y-2">
-                            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Baju (bisa diedit)</span>
+                            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">Baju — bisa diedit</span>
                             <textarea value={look.outfit} disabled={look.loading} onChange={(e) => { const v = e.target.value; setLooks(prev => ({ ...prev, [slot]: { ...prev[slot], outfit: v, approved: false } })); }} className="w-full h-20 bg-zinc-900/60 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-white/50 transition-all resize-none disabled:opacity-50" />
                           </div>
                           <div className="flex flex-wrap items-center justify-end gap-2">
@@ -3834,7 +3895,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
 
                 <div className="pt-4 pb-10">
                   <ButtonCTA disabled={lookPhase !== 'ready' || !allLooksApproved || anyLookLoading} onClick={startShotsFromLooks}>
-                    Buat Shot Storyboard
+                    Buat Shot Storyboard →
                   </ButtonCTA>
                   {lookPhase === 'ready' && !allLooksApproved && !anyLookLoading && (
                     <p className="text-center text-[10px] text-zinc-600 mt-3 animate-pulse">{lookSlotsView.length > 1 ? 'Setujui look kedua talent untuk lanjut' : 'Setujui look talent untuk lanjut'}</p>
@@ -3854,11 +3915,11 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
 
         return (
           <LayoutWrapper>
-            <Navbar onBack={() => setView('upload-setup')} onViewResult={generatedImages.some(img => img !== null) ? () => setView('result') : null} onReset={handleResetAndNew} />
+            <Navbar onBack={() => setView('upload-setup')} onViewResult={generatedImages.some(img => img !== null) ? () => setView('result') : null} onReset={handleResetAndNew} step={3} />
             <div className="flex-grow flex flex-col px-4 pt-32 pb-12 md:px-12 md:pt-40 lg:px-24 font-inter">
               <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
                 <div className="lg:col-span-7 space-y-8 md:space-y-12">
-                  <SectionTitle title="Konfigurasi Studio" subtitle="Sesuaikan pengaturan latar dan detail output visual." />
+                  <SectionTitle num="3" accent="cyan" title="Brief & Pengaturan" subtitle="Isi brief cerita, atur latar dan kamera, lalu generate storyboard." />
                   <div className="space-y-4 md:space-y-6">
                     <label className={labelClass}><Monitor className="w-3 h-3" /> Latar / Background</label>
                     <div className="relative group">
@@ -3918,8 +3979,8 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                     {selectedMode?.id === 'storyboard_builder' && (
                       <div className="pt-6 mt-4 border-t border-white/5 space-y-6 animate-in fade-in">
                         <div>
-                          <h3 className="font-jakarta text-xl md:text-2xl font-semibold tracking-tight text-rainbow">Detail Builder</h3>
-                          <p className="text-xs md:text-sm text-zinc-500 font-light mt-1">Wajib diisi agar AI dapat menyusun adegan dengan akurat.</p>
+                          <h3 className="font-jakarta text-xl md:text-2xl font-semibold tracking-tight text-white">Detail Builder</h3>
+                          <p className="text-xs md:text-sm text-zinc-500 font-light mt-1">Wajib diisi — AI menyusun adegan dari brief ini.</p>
                         </div>
 
                         <div className="space-y-3">
@@ -3933,13 +3994,13 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                           </div>
                           {config.sbBuilderStyle === 'Custom' && (
                             <div className="mt-3 animate-in fade-in slide-in-from-top-2">
-                              <input type="text" placeholder="Ketik gaya custom Anda (Cth: Anime Style, 90s Retro VHS...)" value={config.customSbStyle || ''} onChange={(e) => setConfig({...config, customSbStyle: e.target.value})} className="w-full bg-zinc-900/60 border border-white/20 rounded-xl p-3.5 text-sm text-white focus:outline-none focus:border-white/50 focus:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all font-medium" autoFocus />
+                              <input type="text" placeholder="Contoh: Anime Style, 90s Retro VHS…" value={config.customSbStyle || ''} onChange={(e) => setConfig({...config, customSbStyle: e.target.value})} className="w-full bg-zinc-900/60 border border-white/20 rounded-xl p-3.5 text-sm text-white focus:outline-none focus:border-white/50 focus:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all font-medium" autoFocus />
                             </div>
                           )}
                         </div>
 
                         <div className="space-y-3 pt-3">
-                          <label className={labelClass}><PlayCircle className="w-3 h-3" /> Pace Konten (Kecepatan)</label>
+                          <label className={labelClass}><PlayCircle className="w-3 h-3" /> Pace Konten — Kecepatan</label>
                           <div className="grid grid-cols-3 gap-3">
                             {STORYBOARD_PACES.map(paceOption => (
                               <OptionButton
@@ -3991,7 +4052,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                         )}
 
                         <div className="space-y-3 pt-3">
-                          <label className={labelClass}><Camera className="w-3 h-3" /> Pilihan Kamera Visual</label>
+                          <label className={labelClass}><Camera className="w-3 h-3" /> Kamera Visual</label>
                           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
                             {STORYBOARD_CAMERAS.map(cam => (
                               <OptionButton key={cam.id} active={config.sbBuilderCamera === cam.id} onClick={() => setConfig({...config, sbBuilderCamera: cam.id})} title={cam.label} sub={cam.desc} recommended={getSubmode(selectedMode).recCameras.includes(cam.id)} dimmed={['Handheld', 'Vlog'].includes(config.caraRekam) && cam.id === 'Kamera Profesional (DSLR / Mirrorless)'} note={['Handheld', 'Vlog'].includes(config.caraRekam) && cam.id === 'Kamera Profesional (DSLR / Mirrorless)' ? 'Kurang cocok untuk selfie' : ''} />
@@ -4001,12 +4062,12 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
 
                         <div className="space-y-3 pt-3">
                           <div className="flex items-center justify-between gap-3">
-                            <label className={labelClass}><FileText className="w-3 h-3" /> Brief / Alur Cerita (Wajib)</label>
+                            <label className={labelClass}><FileText className="w-3 h-3" /> Brief / Alur Cerita — Wajib</label>
                             <button type="button" onClick={handleGenerateBrief} disabled={isBriefGenerating || isGenerating} className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/20 bg-white/5 text-[10px] font-bold uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                               {isBriefGenerating ? <><Loader2 className="w-3 h-3 animate-spin" /> Membuat...</> : <><Sparkles className="w-3 h-3" /> Buatin AI</>}
                             </button>
                           </div>
-                          <p className="text-xs text-zinc-400 mb-2">Tuliskan plot cerita yang ingin ditampilkan. AI akan memecahnya menjadi gambar per shot. Bingung? Klik Buatin AI. Kalau kolom sudah berisi ide singkat, AI akan mengembangkannya.</p>
+                          <p className="text-xs text-zinc-400 mb-2">Tuliskan plot cerita yang ingin ditampilkan — AI memecahnya menjadi gambar per shot. Bingung? Klik Buatin AI, atau tulis ide singkat dan AI akan mengembangkannya.</p>
                           <textarea
                             value={config.sbBuilderBrief}
                             onChange={(e) => setConfig({...config, sbBuilderBrief: e.target.value})}
@@ -4054,11 +4115,11 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                         </select>
                         <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500"><ChevronDown className="w-5 h-5" /></div>
                       </div>
-                      <p className="text-[10px] text-zinc-500 text-center">AI akan men-generate total {totalShotsPreview} gambar secara otomatis berdasarkan brief.</p>
+                      <p className="text-[10px] text-zinc-500 text-center">AI membuat total {totalShotsPreview} gambar otomatis dari brief.</p>
                     </div>
 
                     <div className="pt-2 md:pt-4">
-                      <ButtonCTA disabled={!isConfigReady} onClick={() => generateVisual()}>Generate Visuals</ButtonCTA>
+                      <ButtonCTA disabled={!isConfigReady} onClick={() => generateVisual()}>Generate Storyboard →</ButtonCTA>
                       {!isConfigReady && (
                         <p className="text-center text-[10px] text-zinc-600 mt-3 animate-pulse">{!config.sbBuilderBrief.trim() ? 'Isi Brief / Alur Cerita untuk lanjut' : 'Upload gambar lokasi untuk lanjut'}</p>
                       )}
@@ -4078,7 +4139,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
             <div className="h-16 md:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 bg-zinc-950/70 backdrop-blur-md z-30 shrink-0">
               <div className="flex items-center gap-4 md:gap-6 overflow-hidden">
                 <div className="flex flex-col min-w-0">
-                  <span className="text-[8px] md:text-[10px] text-zinc-500 font-bold uppercase tracking-widest truncate">Project</span>
+                  <span className="text-[8px] md:text-[10px] text-zinc-500 font-bold uppercase tracking-widest truncate">Proyek</span>
                   <span className="font-jakarta text-xs md:text-sm font-medium text-white truncate text-rainbow">{selectedMode?.title}{(isProductEnabled ? productName : builderMetadata?.sheetTitle) ? ` / ${isProductEnabled ? productName : builderMetadata?.sheetTitle}` : ''}</span>
                 </div>
                 <div className="hidden md:block h-8 w-px bg-white/10"></div>
@@ -4097,7 +4158,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                       <span className="relative z-10 drop-shadow-md">Audio Studio</span>
                     </button>
                     <button onClick={() => { playClick(); setView('config'); }} className="flex items-center gap-1 p-2 md:p-0 text-[10px] md:text-xs font-bold tracking-widest uppercase text-zinc-500 hover:text-white transition-colors"><ChevronLeft className="w-4 h-4 md:w-3 md:h-3" /><span className="hidden md:inline">Kembali</span></button>
-                    <button onClick={handleResetAndNew} className="px-4 py-2 bg-zinc-800 text-white text-[10px] md:text-xs font-bold tracking-widest uppercase rounded-full hover:bg-zinc-700 hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] border border-white/20">Buat Baru</button>
+                    <button onClick={handleResetAndNew} className="px-4 py-2 bg-zinc-800 text-white text-[10px] md:text-xs font-bold tracking-widest uppercase rounded-full hover:bg-zinc-700 hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] border border-white/20">Sesi baru</button>
                    </>
                 )}
               </div>
@@ -4110,26 +4171,26 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                 <div className="flex flex-col gap-12 w-full max-w-5xl mx-auto mb-20">
                     <div className="text-center space-y-2 mb-4">
                         <h2 className="font-jakarta text-2xl md:text-3xl font-semibold tracking-tight text-rainbow inline-flex items-center gap-2"><Sparkles className="w-5 h-5 text-white" /> Lembaran Storyboard Final</h2>
-                        <p className="text-sm text-zinc-400">Klik Download All untuk mengunduh lembar storyboard, foto talent, dan prompt video dalam 1 ZIP.</p>
+                        <p className="text-sm text-zinc-400">Klik Unduh Semua untuk mengunduh lembar storyboard, foto talent, dan prompt video dalam 1 ZIP.</p>
                     </div>
 
                     {Array.from({ length: config.sbBuilderDuration / 10 }).map((_, sheetIdx) => (
                         <div key={sheetIdx} className="mb-10">
                             <div className="flex flex-col sm:flex-row items-center justify-end gap-3 mb-4">
                                 <button onClick={() => handleCopyGptPrompt(sheetIdx, 'omni')} className={`w-full sm:w-auto px-4 py-2.5 border rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${copiedStates[`omni_${sheetIdx}`] ? 'bg-green-500/20 border-green-500/50 text-green-400' : 'bg-zinc-900/50 border-white/20 text-white hover:bg-white hover:text-black'}`}>
-                                    {copiedStates[`omni_${sheetIdx}`] ? <><CheckCircle2 className="w-3 h-3" /> Tersalin!</> : <><Copy className="w-3 h-3" /> Copy Prompt Gemini Omni</>}
+                                    {copiedStates[`omni_${sheetIdx}`] ? <><CheckCircle2 className="w-3 h-3" /> Tersalin!</> : <><Copy className="w-3 h-3" /> Salin Prompt Gemini Omni</>}
                                 </button>
                                 <button onClick={() => handleCopyGptPrompt(sheetIdx, 'seedance')} className={`w-full sm:w-auto px-4 py-2.5 border rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 ${copiedStates[`seedance_${sheetIdx}`] ? 'bg-green-500/20 border-green-500/50 text-green-400' : 'bg-zinc-900/50 border-white/20 text-white hover:bg-white hover:text-black'}`}>
-                                    {copiedStates[`seedance_${sheetIdx}`] ? <><CheckCircle2 className="w-3 h-3" /> Tersalin!</> : <><Files className="w-3 h-3" /> Copy Prompt Seedance</>}
+                                    {copiedStates[`seedance_${sheetIdx}`] ? <><CheckCircle2 className="w-3 h-3" /> Tersalin!</> : <><Files className="w-3 h-3" /> Salin Prompt Seedance</>}
                                 </button>
                                 {/* DOWNLOAD STORYBOARD: lembar utuh (judul, gambar berlabel SHOT, caption, info) */}
                                 <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleDownloadSheet(sheetIdx); }} disabled={!sheetGrids[sheetIdx] || isDownloadingSheet || isGenerating} className="w-full sm:w-auto px-4 py-2.5 bg-zinc-900/50 border border-white/20 text-white hover:bg-white hover:text-black rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
-                                    {isDownloadingSheet ? <><Loader2 className="w-3 h-3 animate-spin" /> Memproses...</> : <><Download className="w-3 h-3" /> Download Storyboard</>}
+                                    {isDownloadingSheet ? <><Loader2 className="w-3 h-3 animate-spin" /> Memproses...</> : <><Download className="w-3 h-3" /> Unduh Storyboard</>}
                                 </button>
                                 {/* DOWNLOAD ALL: 1 tombol ZIP di kanan atas (menggantikan Download Full Sheet), hanya di lembar pertama */}
                                 {sheetIdx === 0 && (
                                 <button type="button" onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleDownloadAllZip(); }} disabled={isDownloadingZip || isGenerating} className="w-full sm:w-auto px-5 py-2.5 bg-white text-black hover:bg-zinc-200 border border-transparent rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.2)] disabled:opacity-50">
-                                    {isDownloadingZip ? <><Loader2 className="w-3 h-3 animate-spin" /> Memproses ZIP...</> : <><Archive className="w-3 h-3" /> Download All (.ZIP)</>}
+                                    {isDownloadingZip ? <><Loader2 className="w-3 h-3 animate-spin" /> Memproses ZIP...</> : <><Archive className="w-3 h-3" /> Unduh Semua (.ZIP)</>}
                                 </button>
                                 )}
                             </div>
@@ -4166,7 +4227,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                                         </div>
                                         {!isGenerating && !!sheetGrids[sheetIdx] && (st === 'done' || st === 'stale' || st === 'failed') && (
                                             <div className="flex gap-2">
-                                                <input type="text" value={sheetRevPrompts[sheetIdx] || ''} onChange={(e) => { const v = e.target.value; setSheetRevPrompts(prev => ({ ...prev, [sheetIdx]: v })); }} onKeyDown={(e) => e.key === 'Enter' && reviseSheet(sheetIdx)} placeholder="Revisi lembar ini, cth: shot 3 senyum lebih lebar" className="flex-grow bg-black/60 border border-white/20 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/50 transition-all" />
+                                                <input type="text" value={sheetRevPrompts[sheetIdx] || ''} onChange={(e) => { const v = e.target.value; setSheetRevPrompts(prev => ({ ...prev, [sheetIdx]: v })); }} onKeyDown={(e) => e.key === 'Enter' && reviseSheet(sheetIdx)} placeholder="Contoh: shot 3 senyum lebih lebar" className="flex-grow bg-black/60 border border-white/20 rounded-lg px-3 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/50 transition-all" />
                                                 <button type="button" onClick={() => reviseSheet(sheetIdx)} disabled={!(sheetRevPrompts[sheetIdx] || '').trim()} className="shrink-0 px-4 rounded-lg text-[10px] font-bold uppercase tracking-widest bg-white text-black hover:bg-zinc-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"><Sparkles className="w-3 h-3" /> Revisi Lembar</button>
                                             </div>
                                         )}
@@ -4291,7 +4352,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                                    </div>
                                    {sceneData.voActive ? (
                                        <div className="flex flex-col gap-2">
-                                           <textarea value={sceneData.voText || ""} onChange={(e) => updateSceneData(index, { voText: e.target.value })} disabled={isLoadingThis} className="w-full bg-black/40 border border-white/10 rounded-md p-2 text-xs text-zinc-300 focus:outline-none focus:border-white/50 transition-all resize-none h-16 custom-scrollbar" placeholder="Ketik naskah Voice Over di sini..." />
+                                           <textarea value={sceneData.voText || ""} onChange={(e) => updateSceneData(index, { voText: e.target.value })} disabled={isLoadingThis} className="w-full bg-black/40 border border-white/10 rounded-md p-2 text-xs text-zinc-300 focus:outline-none focus:border-white/50 transition-all resize-none h-16 custom-scrollbar" placeholder="Tulis naskah Voice Over di sini…" />
                                            <div className="flex justify-end">
                                                <button
                                                    type="button"
@@ -4405,7 +4466,7 @@ Kembalikan HANYA JSON: {"changed": true atau false, "action": "...", "caption": 
                                  {['15s', '30s', '45s'].map(dur => (<button key={dur} onClick={() => { playClick(); setVoDuration(dur); }} className={`px-2.5 py-1 text-[9px] font-bold rounded-md transition-all ${voDuration === dur ? 'bg-white text-black shadow-sm' : 'text-zinc-500 hover:text-white'}`}>{dur}</button>))}
                               </div>
                           </div>
-                          <textarea value={voScript} onChange={(e) => setVoScript(e.target.value)} placeholder="Ketik naskah Voice Over Anda di sini, atau tekan tombol AI Auto-Script di bawah..." className="w-full flex-grow min-h-[120px] bg-zinc-900/60 border border-white/10 rounded-xl p-3.5 text-xs text-zinc-200 focus:outline-none focus:border-white/50 focus:bg-zinc-900/80 transition-all resize-none custom-scrollbar leading-relaxed" />
+                          <textarea value={voScript} onChange={(e) => setVoScript(e.target.value)} placeholder="Tulis naskah Voice Over di sini, atau tekan AI Auto-Script di bawah…" className="w-full flex-grow min-h-[120px] bg-zinc-900/60 border border-white/10 rounded-xl p-3.5 text-xs text-zinc-200 focus:outline-none focus:border-white/50 focus:bg-zinc-900/80 transition-all resize-none custom-scrollbar leading-relaxed" />
                           <button onClick={handleGenerateVOScript} disabled={isGeneratingVOScript} className="w-full py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-[10px] font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all disabled:opacity-50 text-zinc-200">
                              {isGeneratingVOScript ? <><Loader2 className="w-3 h-3 animate-spin"/> Menyusun Naskah...</> : <><Wand2 className="w-3 h-3 text-white"/> AI Auto-Script ({voDuration})</>}
                           </button>
